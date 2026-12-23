@@ -1,5 +1,5 @@
-# NIGHTSHIFT // Home Athletic Protocol
-12-week home athletic plan: 30 minutes a day, no equipment, built up from zero. Static site, no build step. Data lives in the browser (localStorage).
+# DOMINUS NULL // NIGHTSHIFT — Home Athletic Protocol
+Nullroids command deck for the 12-week home athletic plan: 30 minutes a day, no equipment, built up from zero. Static site, no build step. Data lives in the browser (localStorage). One legion. One vision.
 
 ## Deploy on Vercel
 - CLI: `npm i -g vercel && vercel --prod` (run in this folder; framework preset "Other", no build command, output dir = root)

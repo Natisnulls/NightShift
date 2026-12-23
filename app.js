@@ -497,7 +497,7 @@ const pageHead=(art,kick,title,sub)=>`<header class="ph ph-${art}"><div class="p
 function vToday(){
   if(S.draft)return vSession();
   const t=today(),w=weekOf(t),ph=phaseOfWeek(w),f=focus(),st=streaks(),ws=weekStat(sched().cw);
-  let h=pageHead('hunter',pd(t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),
+  let h=pageHead('throne',pd(t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),
     t<S.start?'PROTOCOL BEGINS IN '+dayDiff(t,S.start)+' DAY'+(dayDiff(t,S.start)>1?'S':''):'THE WORK DOESN&apos;T WAIT.','NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.');
   h+=`<div class="cols"><div class="col-a"><div class="streak">${streakTile(st)}${weekTile(ws)}</div>`;
   const hero=(slot,kick,cls,btn)=>{const list=listFor(slot.key,slot.w||weekNum(S.start,slot.date)),wk=W[slot.key],n=list.reduce((a,x)=>a+x.sets,0),rounds=list.some(x=>x.sets>1)&&list.every(x=>['run','walk'].includes(EX[x.id].t));return `<div class="card hero ${cls}"><div class="kick">${kick}</div><h3 class="hero-t">${wk.name}</h3>
@@ -626,7 +626,7 @@ function mapCard(d){
 function vCal(){
   const sc=sched(),t=sc.t,st=streaks(),ws=weekStat(sc.cw),f=focus();
   const nextD=f.next&&f.next.date;
-  let h=pageHead('knight','SCHEDULE · STREAKS · MAKE-UPS','THE GRID','');
+  let h=pageHead('legion','SCHEDULE · STREAKS · MAKE-UPS','THE GRID','');
   h+=`<div class="cols"><div class="col-a"><div class="streak">${streakTile(st)}${weekTile(ws)}</div>`;
   h+=`<div class="calbar"><div class="seg" role="group" aria-label="Calendar view"><button data-calmode="month" aria-pressed="${S.calMode!=='week'}">MONTH</button><button data-calmode="week" aria-pressed="${S.calMode==='week'}">WEEK</button></div>`;
   const cell=(d,outside)=>{
@@ -686,7 +686,7 @@ function planBlocks(p){
 }
 function vPlan(){
   const w=weekOf(today()),tw=wd(today());
-  let h=pageHead('knight','12 WEEKS · 3 PHASES · 30 MIN A DAY','THE PROTOCOL','NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.');
+  let h=pageHead('peace','12 WEEKS · 3 PHASES · 30 MIN A DAY','THE PROTOCOL','NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.');
   h+=`<div class="cols"><div class="col-a"><div class="card"><div class="kick">1 · HOW IT WORKS</div><h3 style="margin:4px 0 6px">30 MINUTES A DAY. NO EQUIPMENT.</h3><p class="mute" style="font-size:16px">Built up from zero. Every session is <b class="y">5 min warm-up, 20 min main work, 5 min cool-down</b>. Three 4-week phases: build the base, get stronger, then get explosive.</p><ul class="rules">${GOAL.map(([a,b])=>`<li><b class="y">${a}</b> — ${b}</li>`).join('')}</ul></div></div>
     <div class="col-b"><div class="kick">2 · THE WEEK</div><div class="card flat"><div class="tw"><table><tr><th>DAY</th><th>FOCUS</th></tr>${wkSchedule.map(([d,f],i)=>`<tr><td class="n${tw===i&&w>=1?' cur':''}">${d}</td><td${tw===i&&w>=1?' class="y"':''}>${f}</td></tr>`).join('')}</table></div>
       <p class="note"><b>WEEKS 1–2</b> Only 2 sets of each exercise — and just walk on Saturday.</p><p class="note y"><b>WEEKS 4 &amp; 8</b> Take one set off everything so your body can recover.</p></div></div></div>`;
@@ -722,7 +722,7 @@ function vPlan(){
 function vProgress(){
   const st=streaks(),ws=weekStat(sched().cw),w=Math.max(1,weekOf(today()));
   const due=TEST_WEEKS.includes(w),next=w<=1?1:w<=4?4:w<=8?8:12;
-  let h=pageHead('hunter','TESTS · BEST SETS · HISTORY','THE RECORD','');
+  let h=pageHead('record','TESTS · BEST SETS · HISTORY','THE RECORD','');
   h+=`<div class="stats"><div class="stat"><b>${S.logs.length}</b><span>SESSIONS</span></div><div class="stat"><b>${ws.done}/${ws.total}</b><span>THIS WEEK</span></div><div class="stat"><b>${st.cur} / ${st.best}</b><span>STREAK / BEST</span></div><div class="stat"><b>${S.bw.length?S.bw[S.bw.length-1].kg:'—'}</b><span>BODYWEIGHT KG</span></div></div>`;
   h+=`<div class="sect"><div class="row between"><div class="kick">TEST RESULTS · END OF WEEKS 1, 4, 8 &amp; 12</div><span class="pill ${due?'red':''}">${due?'TEST WEEK · WEEK '+w:'NEXT TEST · END OF WEEK '+next}</span></div>${testTable()}<p class="mono mute" style="font-size:11px;margin-top:6px">TEST YOURSELF AT THE END OF WEEKS 1, 4, 8 AND 12 — BROAD JUMP · PUSH-UPS IN A ROW · PLANK · 10 MIN DISTANCE · TOE TOUCH</p></div>`;
   const ids=[...new Set(S.logs.flatMap(l=>Object.keys(l.sets)))].filter(id=>EX[id]&&(EX[id].t==='bw'||EX[id].t==='hold'));
@@ -747,7 +747,7 @@ function vProgress(){
 }
 function vFuel(){
   const t=today(),D=S.daily[t]||{habits:{}},hb=k=>!!(D.habits&&D.habits[k]),done=HABITS.filter(x=>hb(x.k)).length;
-  let h=pageHead('hunter','PROTEIN · VEGETABLES · WATER · SLEEP','FUEL','You can’t burn fat from one spot; it comes off as your overall eating and training improve.');
+  let h=pageHead('flags','PROTEIN · VEGETABLES · WATER · SLEEP','FUEL','You can’t burn fat from one spot; it comes off as your overall eating and training improve.');
   h+=`<div class="cols"><div class="col-a"><div class="card"><div class="row between"><div><div class="kick">TODAY'S HABITS</div><h3>${done}/${HABITS.length} LOCKED IN</h3></div><span class="pill ${done===HABITS.length?'':'mute'}">${done===HABITS.length?'FULL HOUSE':'KEEP GOING'}</span></div>
     ${HABITS.map(x=>`<div class="wu"><button class="chk" data-habit="${x.k}" aria-pressed="${hb(x.k)}"><span class="box"></span><span class="t"><span>${x.n}</span><small>${x.d}</small></span></button></div>`).join('')}
     <div class="bar"><i style="width:${done/HABITS.length*100}%"></i></div></div></div>
@@ -762,7 +762,7 @@ function vFuel(){
 }
 function vSystem(){
   const cw=Math.max(1,weekOf(today())),ph=phaseOfWeek(cw),keys=weekKeys(cw),wr=weekRule(cw);
-  return pageHead('knight','SETUP · SCHEDULE · DATA','SYSTEM','')+`<div class="grid2c">
+  return pageHead('roster','SETUP · SCHEDULE · DATA','SYSTEM','')+`<div class="grid2c">
   <div class="card"><h3>PROTOCOL SETUP</h3><ul class="rules"><li>Plan: <b class="y">12-week home athletic plan</b> — 30 minutes a day, no equipment.</li><li>Schedule: <b class="y">MON–SAT · 6 SESSIONS · SUNDAY REST OR EASY WALK</b></li><li>Start: <b class="y">${shortDate(S.start)}</b> · Week 1 begins ${shortDate(mondayOf(S.start))}</li><li>Current phase: <b class="y">${ph?'Phase '+ph.k+' · '+ph.n:'Post-protocol'}</b></li></ul>
     <button class="btn sm" style="margin-top:10px" data-act="setup">RECONFIGURE</button><p class="mono mute" style="font-size:11px;margin-top:8px">Changing the start date regenerates the schedule. Every logged session stays in your history.</p></div>
   <div class="card flat"><h3>THIS WEEK</h3><p class="mono mute" style="font-size:11px;margin-top:4px">${ph?'PHASE '+ph.k+' · '+ph.w+' · '+ph.tag:'POST-PROTOCOL'}</p>
@@ -771,7 +771,7 @@ function vSystem(){
   <div class="card flat"><h3>DATA</h3><p class="mute">Everything lives in this browser only. Export a backup before clearing site data or switching devices.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="export">EXPORT</button><label class="btn ghost sm" style="cursor:pointer">IMPORT<input type="file" id="imp" accept="application/json" hidden></label></div></div>
   <div class="card flat"><h3>OFFLINE</h3><p class="mute">Add to your home screen — the app works with no signal once loaded. Form videos need a connection.</p></div>
   <div class="card red"><h3 class="red-t">WIPE EVERYTHING</h3><button class="btn red sm" data-act="wipe" style="margin-top:8px">ERASE ALL DATA</button></div></div>
-  <p class="mono mute" style="font-size:11px;text-align:center;margin-top:20px">NIGHTSHIFT · HOME ATHLETIC PROTOCOL · NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.</p>`;
+  <p class="mono mute" style="font-size:11px;line-height:1.8;text-align:center;margin-top:20px">DOMINUS NULL · NULLROIDS · ONE LEGION. ONE VISION.<br>NIGHTSHIFT · HOME ATHLETIC PROTOCOL · NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.</p>`;
 }
 
 /* ---------- ONBOARDING ---------- */
@@ -786,7 +786,9 @@ function renderOB(){
   let n=0,first=[];
   if(DATE_RE.test(OB.start))for(let w=1;w<=12;w++){const g=genWeek(OB.start,w);n+=g.length;if(w===1)first=g}
   el.innerHTML=`<div class="ob-in">
-    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28 L13 3 L18 3 L9 28Z"/><path d="M17 28 L29 3 L24 3 L14 24Z"/></svg><div><div class="tape">${OB.first?'INITIATION':'RECONFIGURE'}</div></div></div>
+    <div class="ob-hero" aria-hidden="true"><div><span class="kick">NULLROIDS · ONE LEGION. ONE VISION.</span><b>DOMINUS NULL</b><em>THE ARCHITECT OF PEACE</em></div></div>
+    <p class="ob-quote">“Not through endless war, but through lasting peace — that is true power.”</p>
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="nmark2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4cc9ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset="1" stop-color="#a56bff"/></linearGradient></defs><g transform="matrix(1 0 -0.16 1 2.6 0)"><path d="M5 27V5h5.4L21 20.5V5h5v22h-5.4L10 11.5V27Z" fill="url(#nmark2)"/></g></svg><div><div class="tape">${OB.first?'INITIATION':'RECONFIGURE'}</div></div></div>
     <h2 id="ob-title" style="margin-top:18px">30 MINUTES A DAY. NO EQUIPMENT. BUILT UP FROM ZERO.</h2>
     <p class="mute">Twelve weeks. Three phases. Six days a week. Configure the protocol.</p>
     <div class="hazard"></div>
@@ -823,15 +825,15 @@ function line(cv,pts){
   const ys=pts.map(p=>p.y);let lo=Math.min(...ys),hi=Math.max(...ys);if(lo===hi){lo-=1;hi+=1}const pr=(hi-lo)*.15;lo-=pr;hi+=pr;
   const dec=pts.every(p=>Number.isInteger(p.y))?0:1;
   const L=40,R=14,T=14,B=24,Xp=i=>pts.length===1?(L+(Wd-L-R)/2):L+i*(Wd-L-R)/(pts.length-1),Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
-  c.strokeStyle='#262a31';c.fillStyle='#8d939e';c.font='10px JetBrains Mono,monospace';c.lineWidth=1;
+  c.strokeStyle='#263269';c.fillStyle='#8a94c5';c.font='10px ui-monospace,monospace';c.lineWidth=1;
   for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(Wd-R,y);c.stroke();c.fillText(v.toFixed(dec),2,y+3)}
-  const g=c.createLinearGradient(0,T,0,H-B);g.addColorStop(0,'rgba(214,26,52,.32)');g.addColorStop(1,'rgba(214,26,52,0)');
+  const g=c.createLinearGradient(0,T,0,H-B);g.addColorStop(0,'rgba(123,92,255,.36)');g.addColorStop(1,'rgba(123,92,255,0)');
   c.beginPath();pts.forEach((p,i)=>i?c.lineTo(Xp(i),Y(p.y)):c.moveTo(Xp(i),Y(p.y)));
   c.lineTo(Xp(pts.length-1),H-B);c.lineTo(Xp(0),H-B);c.closePath();c.fillStyle=g;c.fill();
   c.beginPath();pts.forEach((p,i)=>i?c.lineTo(Xp(i),Y(p.y)):c.moveTo(Xp(i),Y(p.y)));
-  c.strokeStyle='#e0213d';c.lineWidth=2.5;c.shadowColor='#e0213d';c.shadowBlur=8;c.stroke();c.shadowBlur=0;
-  pts.forEach((p,i)=>{c.fillStyle='#07080a';c.strokeStyle='#e9e6df';c.lineWidth=2;c.beginPath();c.arc(Xp(i),Y(p.y),4,0,7);c.fill();c.stroke()});
-  c.fillStyle='#8d939e';c.textAlign='center';
+  c.strokeStyle='#3fb6ff';c.lineWidth=2.5;c.shadowColor='#3fb6ff';c.shadowBlur=8;c.stroke();c.shadowBlur=0;
+  pts.forEach((p,i)=>{c.fillStyle='#05060f';c.strokeStyle='#eef2ff';c.lineWidth=2;c.beginPath();c.arc(Xp(i),Y(p.y),4,0,7);c.fill();c.stroke()});
+  c.fillStyle='#8a94c5';c.textAlign='center';
   [0,pts.length-1].forEach(i=>c.fillText(pts[i].x.slice(5),Math.min(Math.max(Xp(i),L+12),Wd-R-12),H-6));
 }
 function drawCharts(){
