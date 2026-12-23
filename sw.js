@@ -1,6 +1,6 @@
-/* NIGHTSHIFT service worker — app shell offline. Same-origin: network-first with a short timeout, cache fallback. Fonts: cache-first. */
-const V = 'nightshift-shell-v5';
-const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png', '/img/dominus-null.webp'];
+/* NULL service worker — app shell offline. Same-origin: network-first with a short timeout, cache fallback. Fonts: cache-first. */
+const V = 'null-shell-v7';
+const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/icons/null-192.png', '/icons/null-512.png', '/icons/null-maskable-512.png', '/icons/null-apple-180.png', '/img/nullroids.webp', '/img/dominus-null-profile.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

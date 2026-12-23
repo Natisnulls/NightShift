@@ -1,4 +1,4 @@
-/* DOMINUS NULL × NIGHTSHIFT — Nullroids command HUD
+/* DOMINUS NULL — Nullroids command HUD
    sovereign violet = primary command & intensity · electric blue = legion signal & structure */
 :root{
   --bg:#05060f; --panel:#0a1026; --panel2:#111838; --steel:#1a2450; --line:#263269; --line-hi:#3b4c96;
@@ -43,7 +43,7 @@ header,main,nav,.rest{position:relative;z-index:2}
   background:linear-gradient(180deg,rgba(5,6,15,.97),rgba(7,10,26,.86));position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
 .top::after{content:'';position:absolute;left:0;bottom:-1px;width:190px;height:2px;background:linear-gradient(90deg,var(--blue),var(--acc) 60%,transparent);box-shadow:0 0 14px rgba(110,120,255,.6)}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
-.mark{width:28px;height:28px;flex:none;filter:drop-shadow(0 0 8px rgba(105,130,255,.65))}
+.mark{width:28px;height:28px;flex:none;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px rgba(123,92,255,.65),0 0 10px rgba(105,130,255,.55)}
 .brand h1{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:.1em;line-height:1;color:var(--ink);white-space:nowrap}
 .brand p{display:none;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--blue);margin-top:4px;white-space:nowrap}
 .hud{display:flex;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--mute);text-align:right;margin-left:auto}
@@ -80,14 +80,14 @@ ul.rules li::before{content:'';position:absolute;left:0;top:.72em;width:7px;heig
 
 /* page heads — Dominus Null command art */
 .ph{position:relative;margin:-14px -14px 16px;padding:44px 18px 24px;min-height:222px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid rgba(63,182,255,.22);isolation:isolate}
-.ph::before{content:'';position:absolute;inset:0;z-index:-2;background-image:url(/img/dominus-null.webp);background-repeat:no-repeat;background-size:cover;background-position:50% 16%;filter:saturate(1.08) contrast(1.04)}
+.ph::before{content:'';position:absolute;inset:0;z-index:-2;background-image:url(/img/nullroids.webp);background-repeat:no-repeat;background-size:cover;background-position:50% 18%;filter:saturate(1.08) contrast(1.04)}
 .ph::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 4%,rgba(5,6,15,.9) 34%,rgba(5,6,15,.32) 70%,rgba(5,6,15,.04) 100%),linear-gradient(0deg,var(--bg) 2%,rgba(5,6,15,.48) 36%,transparent 68%)}
 .ph-throne::before{background-position:50% 16%}
-.ph-legion::before{background-position:24% 36%}
-.ph-peace::before{background-position:62% 8%}
+.ph-legion::before{background-position:24% 32%}
+.ph-peace::before{background-position:58% 8%}
 .ph-record::before{background-position:50% 22%}
-  .ph-flags::before{background-position:62% 70%}
-.ph-roster::before{background-position:22% 10%}
+.ph-flags::before{background-position:62% 66%}
+.ph-roster::before{background-position:22% 12%}
 .ph-in{max-width:74%;position:relative}
 .ph h2{font-size:42px;margin:8px 0 6px;color:var(--ink);text-shadow:0 0 34px rgba(105,140,255,.5),0 2px 0 rgba(5,6,15,.7)}
 .ph-sub{font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.15em;color:#aab6ea;text-transform:uppercase}
@@ -303,9 +303,9 @@ ul.rules li::before{content:'';position:absolute;left:0;top:.72em;width:7px;heig
 /* completion */
 .summ{padding:0;overflow:hidden;border:1px solid rgba(123,92,255,.5)}
 .summ::before{width:100%;opacity:1}
-.summ-art{height:200px;background:linear-gradient(0deg,var(--panel) 0%,transparent 72%),linear-gradient(90deg,rgba(5,6,15,.72),transparent 65%),url(/img/dominus-null.webp) 68% 10%/cover no-repeat;border-bottom:1px solid rgba(63,182,255,.2)}
+.summ-art{height:200px;background:linear-gradient(0deg,var(--panel) 0%,transparent 72%),linear-gradient(90deg,rgba(5,6,15,.72),transparent 65%),url(/img/nullroids.webp) 50% 16%/cover no-repeat;border-bottom:1px solid rgba(63,182,255,.2)}
 .summ-in{padding:0 16px 16px;margin-top:-40px;position:relative}
-.done-art{height:190px;margin:0 -16px 12px;background:linear-gradient(0deg,var(--bg) 0%,transparent 68%),url(/img/dominus-null.webp) 50% 20%/cover no-repeat;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+.done-art{height:190px;margin:0 -16px 12px;background:linear-gradient(0deg,var(--bg) 0%,transparent 68%),url(/img/nullroids.webp) 50% 18%/cover no-repeat;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
 
 /* calendar */
 .calbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;flex-wrap:wrap}
@@ -428,7 +428,7 @@ body:has(.rest:not([hidden])){padding-bottom:calc(160px + env(safe-area-inset-bo
 .ob[hidden],.modal[hidden]{display:none}
 .ob-in{max-width:620px;margin:0 auto;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
 .ob-hero{position:relative;height:236px;margin:0 0 16px;padding:16px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;border:1px solid rgba(63,182,255,.35);clip-path:var(--cut)}
-.ob-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url(/img/dominus-null.webp) 50% 30%/cover no-repeat;filter:saturate(1.08) contrast(1.04)}
+.ob-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url(/img/nullroids.webp) 50% 28%/cover no-repeat;filter:saturate(1.08) contrast(1.04)}
 .ob-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 2%,rgba(5,6,15,.55) 36%,rgba(5,6,15,.06) 100%)}
 .ob-hero b{display:block;font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.1em;line-height:1;margin:6px 0 3px;text-shadow:0 0 30px rgba(100,130,255,.65)}
 .ob-hero em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#9edcff}
@@ -528,11 +528,11 @@ body:has(.rest:not([hidden])){padding-bottom:calc(160px + env(safe-area-inset-bo
   .ph-in{max-width:62%}
   .ph-sub{font-size:11px}
   .ph-throne::before{background-position:50% 14%}
-  .ph-legion::before{background-position:24% 34%}
-  .ph-peace::before{background-position:64% 6%}
+  .ph-legion::before{background-position:24% 30%}
+  .ph-peace::before{background-position:60% 6%}
   .ph-record::before{background-position:50% 20%}
-.ph-flags::before{background-position:62% 72%}
-  .ph-roster::before{background-position:22% 8%}
+  .ph-flags::before{background-position:62% 68%}
+  .ph-roster::before{background-position:22% 10%}
   .tabs{top:0;bottom:0;right:auto;width:var(--rail);grid-template-columns:1fr;grid-auto-rows:84px;align-content:start;padding:var(--hdr) 0 0;border-top:0;border-right:1px solid rgba(63,182,255,.22);
     background:linear-gradient(180deg,rgba(5,6,15,.98),rgba(9,14,36,.98))}
   .tabs button{font-size:13px;min-height:84px;letter-spacing:.08em;border-bottom:1px solid rgba(63,182,255,.12)}
@@ -559,6 +559,6 @@ body:has(.rest:not([hidden])){padding-bottom:calc(160px + env(safe-area-inset-bo
   .sname{font-size:52px}
   .view.live{position:relative}
   .view.live::before{content:'';position:fixed;right:0;bottom:0;width:40vw;height:90vh;z-index:-1;pointer-events:none;opacity:.1;
-    background:url(/img/dominus-null.webp) right bottom/contain no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+    background:url(/img/nullroids.webp) right bottom/contain no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

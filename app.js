@@ -1,4 +1,4 @@
-/* NIGHTSHIFT // Home Athletic Protocol — offline workout tracker.
+/* NULLROIDS // Home Athletic Protocol — offline workout tracker.
    12-week home athletic plan: 30 minutes a day, no equipment, built up from zero.
    All data stays in this browser under localStorage "nightshift.home.v1". The gym plan was replaced by the home plan,
    so this plan starts on a fresh key. New fields stay additive. */
@@ -771,7 +771,7 @@ function vSystem(){
   <div class="card flat"><h3>DATA</h3><p class="mute">Everything lives in this browser only. Export a backup before clearing site data or switching devices.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="export">EXPORT</button><label class="btn ghost sm" style="cursor:pointer">IMPORT<input type="file" id="imp" accept="application/json" hidden></label></div></div>
   <div class="card flat"><h3>OFFLINE</h3><p class="mute">Add to your home screen — the app works with no signal once loaded. Form videos need a connection.</p></div>
   <div class="card red"><h3 class="red-t">WIPE EVERYTHING</h3><button class="btn red sm" data-act="wipe" style="margin-top:8px">ERASE ALL DATA</button></div></div>
-  <p class="mono mute" style="font-size:11px;line-height:1.8;text-align:center;margin-top:20px">DOMINUS NULL · NULLROIDS · ONE LEGION. ONE VISION.<br>NIGHTSHIFT · HOME ATHLETIC PROTOCOL · NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.</p>`;
+  <p class="mono mute" style="font-size:11px;line-height:1.8;text-align:center;margin-top:20px">DOMINUS NULL · NULLROIDS · ONE LEGION. ONE VISION.<br>HOME ATHLETIC PROTOCOL · NO EQUIPMENT. NO SHORTCUTS. ONLY THE BODY.</p>`;
 }
 
 /* ---------- ONBOARDING ---------- */
@@ -786,9 +786,9 @@ function renderOB(){
   let n=0,first=[];
   if(DATE_RE.test(OB.start))for(let w=1;w<=12;w++){const g=genWeek(OB.start,w);n+=g.length;if(w===1)first=g}
   el.innerHTML=`<div class="ob-in">
-    <div class="ob-hero" aria-hidden="true"><div><span class="kick">NULLROIDS · ONE LEGION. ONE VISION.</span><b>DOMINUS NULL</b><em>THE ARCHITECT OF PEACE</em></div></div>
-    <p class="ob-quote">“Not through endless war, but through lasting peace — that is true power.”</p>
-    <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="nmark2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4cc9ff"/><stop offset=".55" stop-color="#6c8cff"/><stop offset="1" stop-color="#a56bff"/></linearGradient></defs><g transform="matrix(1 0 -0.16 1 2.6 0)"><path d="M5 27V5h5.4L21 20.5V5h5v22h-5.4L10 11.5V27Z" fill="url(#nmark2)"/></g></svg><div><div class="tape">${OB.first?'INITIATION':'RECONFIGURE'}</div></div></div>
+    <div class="ob-hero" aria-hidden="true"><div><span class="kick">NULLROIDS · ONE LEGION. ONE VISION.</span><b>DOMINUS NULL</b><em>THE SOVEREIGN</em></div></div>
+    <p class="ob-quote">“Peace is the goal. Domination is the means. A better world is the result.” — Dominus Null</p>
+    <div class="brand"><img class="mark" src="/img/dominus-null-profile.webp" alt="" width="32" height="32"><div><div class="tape">${OB.first?'INITIATION':'RECONFIGURE'}</div></div></div>
     <h2 id="ob-title" style="margin-top:18px">30 MINUTES A DAY. NO EQUIPMENT. BUILT UP FROM ZERO.</h2>
     <p class="mute">Twelve weeks. Three phases. Six days a week. Configure the protocol.</p>
     <div class="hazard"></div>
@@ -935,7 +935,7 @@ document.addEventListener('click',e=>{
       const t0=today();S.bw=S.bw.filter(x=>x.date!==t0);S.bw.push({date:t0,kg:v});S.bw.sort((a,b)=>a.date<b.date?-1:1);save();keepScroll(render);toast('LOGGED');break}
     case 'export':{
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
-      a.download=`nightshift-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break}
+      a.download=`null-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break}
     case 'wipe':if(confirm('Erase ALL data? This cannot be undone.')){S=def();stopRest();save();render();openSetup(true)}break;
   }
 });
